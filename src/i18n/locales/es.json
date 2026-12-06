@@ -317,7 +317,11 @@
     "databaseView": "🗃️ Vista base de datos",
     "incompleteOnly": "Solo incompletos",
     "hideMyBooks": "Ocultar mis libros",
-    "pendingApproval": "Tu cuenta está pendiente de aprobación. Mientras tanto puedes explorar la biblioteca; podrás pedir prestado, comentar o añadir libros una vez aprobada."
+    "pendingApproval": "Tu cuenta está pendiente de aprobación. Mientras tanto puedes explorar la biblioteca; podrás pedir prestado, comentar o añadir libros una vez aprobada.",
+    "filtersButton": "Filtros",
+    "filtersClearAll": "Limpiar todo",
+    "filtersResultCount": "{{count}} libro",
+    "filtersResultCount_other": "{{count}} libros"
   },
   "categories": {
     "infantil": "Infantil",

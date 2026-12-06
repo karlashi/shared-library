@@ -25,9 +25,7 @@ and self-host their own instance.
   auto-fill title, author, cover, and description (Google Books, with an Open Library
   fallback); collaborative tags anyone can add; a bulk editor that surfaces every
   incomplete book so gaps get filled instead of forgotten
-- 🔍 **Easy discovery** — search by title, author, or tag; filter by availability or
-  gift/sale status; sort by newest or alphabetical; hide your own books by default so the
-  grid shows what you could actually borrow
+- 🔍 **Easy discovery** — search by title, author, or tag; filter by availability, category, language, location, or owner; sort by newest or alphabetical; hide your own books by default so the grid shows what you could actually borrow; filters live behind a collapsible panel so the home screen stays clean
 - 👤 **Community management** — email/password accounts, profiles, admin roles for
   cleaning up after an inactive member, and self-service account deletion that respects
   everyone else's loan history
@@ -68,11 +66,8 @@ and self-host their own instance.
 - **Stats page** — active/archived books, members, and loan counts, plus breakdowns by
   category (small-kids/infantil count included), top tags, language, and the most
   borrowed books
-- **Search & sort** — search by title, author, or tag; filter by availability status,
-  gift/sale marking, category, or language (including an "Otros" option for anything
-  outside Spanish/German/English/Portuguese); sort by most recently added or
-  alphabetically; toggle "Solo incompletos" and "Ocultar mis libros" (on by default, so
-  the home grid focuses on what you could borrow from others) narrow the grid further
+- **Search & filter** — search by title, author, tag or description; filter by availability status, gift/sale marking, category, language (including an "Otros" option for anything outside Spanish/German/English/Portuguese), owner location, or owner; sort by most recently added or alphabetically; toggle "Ocultar mis libros" (on by default, so the home grid focuses on what you could borrow from others). Filters live behind a collapsible "Filtros" panel with a badge count for active filters and a one-click "Limpiar todo" button; language and location use pill-style toggle buttons
+- **Member locations** — each profile can set a location (city or area), shown in parentheses next to the owner's name throughout the app ("Carla Shinzato (Neuhofen)") and filterable on the home screen
 - **Admin roles** — designated admins can edit, archive, delete, or force-return any
   book/loan in the library (for cleaning up after an inactive member), granted manually
   via the database — there's no self-service way to become an admin
@@ -150,6 +145,8 @@ Environment Variables settings — the app fails fast at startup if they're miss
 ## Roadmap
 
 - [x] Transfer ownership when a book is given away or sold
+- [x] WhatsApp borrow-request button on book pages (pre-filled message + group link)
+- [x] Member location field, shown next to owner names and filterable on the home screen
 - [ ] Let a member signal they'd like to borrow a book, visible to its owner
 - [ ] Better search matching (typos, accents, description text — not just exact tag
       matches)

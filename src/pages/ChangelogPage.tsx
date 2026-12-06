@@ -9,6 +9,17 @@ export function ChangelogPage() {
 
         <div className="space-y-8 text-gray-700">
           <div>
+            <h2 className="mb-2 font-semibold text-gray-900">6 de diciembre de 2026</h2>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>🔍 Filtros colapsables: los filtros de búsqueda ahora se esconden detrás de un botón "Filtros" junto a la barra de búsqueda. La búsqueda siempre está visible; los filtros solo aparecen cuando los pedís. Si hay filtros activos, el botón muestra un número con cuántos hay aplicados.</li>
+              <li>💊 Idioma y Ubicación ahora usan botones tipo pastilla en vez de casillas, más fáciles de tocar en el móvil y más claros visualmente.</li>
+              <li>🧹 "Limpiar todo" aparece al pie del panel de filtros cuando hay alguno activo, para volver al estado inicial con un clic.</li>
+              <li>📍 Ubicación en los perfiles: cada miembro puede agregar su ubicación (ciudad o zona) en su perfil. Se muestra entre paréntesis junto al nombre del dueño en cada libro — por ejemplo, "Carla Shinzato (Neuhofen)" — y se puede filtrar la biblioteca por ubicación.</li>
+              <li>💬 Botón de WhatsApp en la página de cada libro disponible: despliega el mensaje ya redactado con el título y el enlace directo al libro, listo para copiar y pegar en el grupo.</li>
+            </ul>
+          </div>
+
+          <div>
             <h2 className="mb-2 font-semibold text-gray-900">19 de octubre de 2026</h2>
             <ul className="list-disc space-y-1 pl-5">
               <li>🗃️ Vista base de datos: nueva página accesible desde la biblioteca con una tabla editable de tus libros (incluyendo archivados). Podés seleccionar varios con casillas y aplicar acciones en lote: marcar para regalar, marcar para vender, fuera de circulación, o volver a poner disponible. También podés editar el título, autor y colección directamente en la fila, y cambiar el estado de cada libro con un desplegable inline.</li>
