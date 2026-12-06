@@ -18,6 +18,7 @@ import { Header } from '../components/Header'
 
 type FormValues = {
   name: string
+  location: string
 }
 
 export function ProfilePage() {
@@ -52,10 +53,10 @@ export function ProfilePage() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<FormValues>({ defaultValues: { name: profile?.name ?? '' } })
+  } = useForm<FormValues>({ defaultValues: { name: profile?.name ?? '', location: profile?.location ?? '' } })
 
   useEffect(() => {
-    if (profile) reset({ name: profile.name })
+    if (profile) reset({ name: profile.name, location: profile.location ?? '' })
   }, [profile, reset])
 
   const getBookById = (id: string) => books.find((b) => b.id === id)
@@ -78,7 +79,7 @@ export function ProfilePage() {
     if (!user) return
 
     updateProfile.mutate(
-      { userId: user.id, name: values.name },
+      { userId: user.id, name: values.name, location: values.location || undefined },
       {
         onError: (error) => {
           console.error(error)
@@ -130,6 +131,14 @@ export function ProfilePage() {
               className="mb-2 w-full rounded-md border border-gray-300 px-3 py-2"
             />
             {errors.name && <p className="mb-2 -mt-1 text-sm text-red-600">{errors.name.message}</p>}
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-sm font-medium text-gray-700">{t('profile.locationLabel')}</span>
+            <input
+              {...register('location')}
+              placeholder={t('profile.locationPlaceholder')}
+              className="mb-2 w-full rounded-md border border-gray-300 px-3 py-2"
+            />
           </label>
           <button
             type="submit"

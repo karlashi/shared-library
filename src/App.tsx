@@ -32,6 +32,7 @@ type FilterState = {
   filterValue: string
   categoryFilter: string
   languageFilter: string[]
+  locationFilter: string[]
   ownerFilter: string
   sortBy: 'recent' | 'title' | 'author' | 'owner'
   viewMode: 'grid' | 'compact'
@@ -68,6 +69,7 @@ function Home() {
   const [filterValue, setFilterValue] = useState(saved.filterValue ?? 'all')
   const [categoryFilter, setCategoryFilter] = useState(saved.categoryFilter ?? 'all')
   const [languageFilter, setLanguageFilter] = useState<string[]>(saved.languageFilter ?? [])
+  const [locationFilter, setLocationFilter] = useState<string[]>(saved.locationFilter ?? [])
   const [ownerFilter, setOwnerFilter] = useState(saved.ownerFilter ?? 'all')
   const [sortBy, setSortBy] = useState<'recent' | 'title' | 'author' | 'owner'>(saved.sortBy ?? 'recent')
   const [viewMode, setViewMode] = useState<'grid' | 'compact'>(saved.viewMode ?? 'grid')
@@ -75,8 +77,8 @@ function Home() {
 
   // Persist filters to sessionStorage on every change
   useEffect(() => {
-    saveFilters({ search, filterValue, categoryFilter, languageFilter, ownerFilter, sortBy, viewMode, hideMyBooks })
-  }, [search, filterValue, categoryFilter, languageFilter, ownerFilter, sortBy, viewMode, hideMyBooks])
+    saveFilters({ search, filterValue, categoryFilter, languageFilter, locationFilter, ownerFilter, sortBy, viewMode, hideMyBooks })
+  }, [search, filterValue, categoryFilter, languageFilter, locationFilter, ownerFilter, sortBy, viewMode, hideMyBooks])
 
   const activeBooks = books.filter((book) => !book.archived)
 
@@ -127,8 +129,12 @@ function Home() {
         )
       const matchesOwnBooks = !hideMyBooks || book.owner_id !== user?.id
       const matchesOwner = ownerFilter === 'all' || book.owner_id === ownerFilter
+      const ownerLocation = profiles.find((p) => p.id === book.owner_id)?.location ?? ''
+      const matchesLocation =
+        locationFilter.length === 0 ||
+        (ownerLocation !== '' && locationFilter.includes(ownerLocation))
 
-      return matchesSearch && matchesFilter && matchesCategory && matchesLanguage && matchesOwnBooks && matchesOwner
+      return matchesSearch && matchesFilter && matchesCategory && matchesLanguage && matchesOwnBooks && matchesOwner && matchesLocation
     })
     .sort((a, b) => {
       if (sortBy === 'title') return a.title.localeCompare(b.title, 'es')
@@ -228,6 +234,35 @@ function Home() {
                 <LanguageCheckboxes value={languageFilter} onChange={setLanguageFilter} includeOthers />
               </div>
             </div>
+
+            {/* LOCATION FILTER — only shown if at least one profile has a location set */}
+            {profiles.some((p) => p.location) && (() => {
+              const locations = Array.from(new Set(profiles.filter((p) => p.location && !p.deleted).map((p) => p.location!)))
+              return (
+                <div className="flex flex-col gap-1 text-xs text-gray-500">
+                  {t('home.locationFilterLabel')}
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-md border border-gray-300 px-2 py-1.5">
+                    {locations.sort().map((loc) => (
+                      <label key={loc} className="flex cursor-pointer items-center gap-1 text-sm text-gray-900">
+                        <input
+                          type="checkbox"
+                          checked={locationFilter.includes(loc)}
+                          onChange={(e) => {
+                            setLocationFilter(
+                              e.target.checked
+                                ? [...locationFilter, loc]
+                                : locationFilter.filter((l) => l !== loc)
+                            )
+                          }}
+                          className="rounded"
+                        />
+                        {loc}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )
+            })()}
 
             <label className="flex flex-col gap-1 text-xs text-gray-500">
               {t('home.ownerFilterLabel')}

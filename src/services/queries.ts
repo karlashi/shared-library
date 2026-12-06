@@ -375,10 +375,10 @@ export function useDeleteAccount() {
 export function useUpdateProfile() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: async (vars: { userId: string; name: string }) => {
+    mutationFn: async (vars: { userId: string; name: string; location?: string }) => {
       const { error } = await supabase
         .from('profiles')
-        .update({ name: vars.name })
+        .update({ name: vars.name, location: vars.location ?? null })
         .eq('id', vars.userId)
       if (error) throw error
     },
