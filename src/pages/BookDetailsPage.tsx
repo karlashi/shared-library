@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useParams, useNavigate, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../contexts/AuthContext'
@@ -60,6 +60,9 @@ export function BookDetailsPage() {
   const [newComment, setNewComment] = useState('')
   const [editingCommentId, setEditingCommentId] = useState<string | null>(null)
   const [editingCommentText, setEditingCommentText] = useState('')
+  const [whatsappOpen, setWhatsappOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const msgRef = useRef<HTMLParagraphElement>(null)
 
   if (isBookLoading) return <p>{t('common.loading')}</p>
   if (!book) return <p>{t('bookDetails.notFound')}</p>
@@ -347,6 +350,62 @@ export function BookDetailsPage() {
               >
                 {isWishlisted ? t('bookDetails.wishlistRemove') : t('bookDetails.wishlistAdd')}
               </button>
+            )}
+
+            {/* WHATSAPP BORROW REQUEST */}
+            {isApproved && !isOwner && status === 'available' && (
+              <div className="mt-3">
+                {!whatsappOpen ? (
+                  <button
+                    onClick={() => setWhatsappOpen(true)}
+                    className="rounded-md bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
+                  >
+                    💬 {t('bookDetails.whatsappRequest')}
+                  </button>
+                ) : (
+                  <div className="rounded-md border border-green-200 bg-green-50 p-3">
+                    <p className="mb-2 text-sm font-medium text-green-900">{t('bookDetails.whatsappInstructions')}</p>
+                    <p
+                      ref={msgRef}
+                      className="mb-3 select-all rounded bg-white p-2 text-sm text-gray-800 border border-green-200"
+                    >
+                      {t('bookDetails.whatsappMessage', {
+                        title: book.title,
+                        owner: ownerName,
+                        url: `${window.location.origin}/book/${book.id}`,
+                      })}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        onClick={() => {
+                          const text = msgRef.current?.innerText ?? ''
+                          navigator.clipboard.writeText(text).then(() => {
+                            setCopied(true)
+                            setTimeout(() => setCopied(false), 2000)
+                          })
+                        }}
+                        className="rounded-md bg-green-100 px-3 py-1.5 text-sm font-medium text-green-900 hover:bg-green-200"
+                      >
+                        {copied ? t('bookDetails.whatsappCopied') : t('bookDetails.whatsappCopy')}
+                      </button>
+                      <a
+                        href="https://chat.whatsapp.com/GfygMmxwpuNJrdKfakjGd9"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-md bg-green-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-green-700"
+                      >
+                        {t('bookDetails.whatsappOpenGroup')} ↗
+                      </a>
+                      <button
+                        onClick={() => setWhatsappOpen(false)}
+                        className="rounded-md bg-gray-100 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-200"
+                      >
+                        {t('common.cancel')}
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
             )}
 
             {/* STATUS */}

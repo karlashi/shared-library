@@ -206,7 +206,13 @@
     "setStatusError": "Error al actualizar el estado del libro",
     "previous": "← Anterior",
     "next": "Siguiente →",
-    "positionIndicator": "{{current}} de {{total}}"
+    "positionIndicator": "{{current}} de {{total}}",
+    "whatsappRequest": "Pedir prestado por WhatsApp",
+    "whatsappInstructions": "Copia el mensaje y pégalo en el grupo de WhatsApp de libros:",
+    "whatsappMessage": "Hola! Me gustaría pedir prestado «{{title}}» (de {{owner}}). 📚\n{{url}}",
+    "whatsappCopy": "📋 Copiar mensaje",
+    "whatsappCopied": "✅ ¡Copiado!",
+    "whatsappOpenGroup": "Abrir grupo de WhatsApp"
   },
   "bookCard": {
     "lentTo": "Prestado a:",
