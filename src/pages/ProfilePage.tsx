@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -32,6 +32,7 @@ export function ProfilePage() {
   const { data: loans = [] } = useAllLoans()
   const { data: wishlist = [] } = useWishlist(user?.id)
 
+  const [savedOk, setSavedOk] = useState(false)
   const updateProfile = useUpdateProfile()
   const returnBook = useReturnBook()
   const deleteAccount = useDeleteAccount()
@@ -81,6 +82,10 @@ export function ProfilePage() {
     updateProfile.mutate(
       { userId: user.id, name: values.name, location: values.location || undefined },
       {
+        onSuccess: () => {
+          setSavedOk(true)
+          setTimeout(() => setSavedOk(false), 3000)
+        },
         onError: (error) => {
           console.error(error)
           alert(t('profile.updateProfileError'))
@@ -140,13 +145,18 @@ export function ProfilePage() {
               className="mb-2 w-full rounded-md border border-gray-300 px-3 py-2"
             />
           </label>
-          <button
-            type="submit"
-            disabled={updateProfile.isPending}
-            className="rounded-md bg-brand px-4 py-2 font-medium text-white hover:opacity-90 disabled:opacity-50"
-          >
-            {updateProfile.isPending ? t('profile.saving') : t('profile.saveChanges')}
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              type="submit"
+              disabled={updateProfile.isPending}
+              className="rounded-md bg-brand px-4 py-2 font-medium text-white hover:opacity-90 disabled:opacity-50"
+            >
+              {updateProfile.isPending ? t('profile.saving') : t('profile.saveChanges')}
+            </button>
+            {savedOk && (
+              <span className="text-sm text-green-700">✅ {t('profile.savedOk')}</span>
+            )}
+          </div>
         </form>
 
         {/* PENDING MEMBER APPROVAL (admin only) */}

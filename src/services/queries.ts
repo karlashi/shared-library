@@ -44,7 +44,7 @@ export function useProfiles() {
   return useQuery({
     queryKey: ['profiles'],
     queryFn: async (): Promise<Profile[]> => {
-      const { data, error } = await supabase.from('profiles').select('id, name, is_admin, approved, deleted')
+      const { data, error } = await supabase.from('profiles').select('id, name, location, is_admin, approved, deleted')
       if (error) throw error
       return data ?? []
     },

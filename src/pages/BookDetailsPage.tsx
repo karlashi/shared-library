@@ -68,6 +68,11 @@ export function BookDetailsPage() {
   if (!book) return <p>{t('bookDetails.notFound')}</p>
 
   const ownerName = owner?.name || t('common.unknown')
+  const ownerNameWithLocation = owner
+    ? owner.location
+      ? `${owner.name} (${owner.location})`
+      : owner.name
+    : t('common.unknown')
   const borrowerName = loan ? borrower?.name || t('common.unknown') : null
 
   const isBorrowed = !!borrowerName
@@ -333,7 +338,7 @@ export function BookDetailsPage() {
 
             {/* OWNER */}
             <p className="mt-4 text-gray-700">
-              👤 <b>{t('bookDetails.owner')}</b> {ownerName}
+              👤 <b>{t('bookDetails.owner')}</b> {ownerNameWithLocation}
             </p>
 
             {/* BORROWER */}

@@ -67,6 +67,7 @@
     "nameRequired": "El nombre es obligatorio",
     "locationLabel": "Ubicación",
     "locationPlaceholder": "Ej: Neuhofen, Linz…",
+    "savedOk": "Guardado",
     "saving": "Guardando...",
     "saveChanges": "Guardar cambios",
     "pendingMembers": "🕓 Miembros pendientes de aprobación",

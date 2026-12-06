@@ -10,7 +10,12 @@ export function BookRow({ book, navList }: { book: Book; navList?: string[] }) {
   const { user } = useAuth()
   const { data: profiles = [] } = useProfiles()
 
-  const ownerName = profiles.find((p) => p.id === book.owner_id)?.name ?? t('common.unknown')
+  const ownerProfile = profiles.find((p) => p.id === book.owner_id)
+  const ownerName = ownerProfile
+    ? ownerProfile.location
+      ? `${ownerProfile.name} (${ownerProfile.location})`
+      : ownerProfile.name
+    : t('common.unknown')
 
   const handleClick = (e: React.MouseEvent) => {
     if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return
