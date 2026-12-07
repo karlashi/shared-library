@@ -21,6 +21,7 @@ import { EditBookPage } from './pages/EditBookPage'
 import { BulkEditPage } from './pages/BulkEditPage'
 import { DatabasePage } from './pages/DatabasePage'
 import { ActivityPage } from './pages/ActivityPage'
+import { AdminPage } from './pages/AdminPage'
 import { MyBooksPage } from './pages/MyBooksPage'
 import { LanguageCheckboxes } from './components/LanguageCheckboxes'
 import { LANGUAGE_CODES, OTHER_LANGUAGES_VALUE } from './constants/languages'
@@ -447,6 +448,7 @@ export default function App() {
           <Route path="/database" element={<RequireAuth><DatabasePage /></RequireAuth>} />
           <Route path="/book/:id" element={<RequireAuth><BookDetailsPage /></RequireAuth>} />
           <Route path="/book/:id/edit" element={<RequireAuth><EditBookPage /></RequireAuth>} />
+          <Route path="/admin" element={<RequireAuth><AdminPage /></RequireAuth>} />
         </Routes>
         <BackToTop />
       </BrowserRouter>

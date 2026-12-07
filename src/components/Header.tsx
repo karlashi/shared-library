@@ -21,6 +21,7 @@ export function Header() {
   const navItems = [
     ...navKeys.map((item) => ({ to: item.to, label: t(item.key) })),
     ...(profile?.is_admin ? [{ to: '/activity', label: t('nav.activity') }] : []),
+    ...(profile?.is_admin ? [{ to: '/admin', label: t('nav.admin') }] : []),
   ]
 
   const logout = async () => {

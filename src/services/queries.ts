@@ -3,11 +3,13 @@ import { supabase } from './supabaseClient'
 import { getBooks, deleteBook } from './books'
 import { getProfile } from './profiles'
 import { lendBook, returnBook } from './loans'
+import { getSettings, setSetting } from './settings'
 import type { Book } from '../types/Books'
 import type { Profile } from '../types/Profile'
 import type { Loan } from '../types/Loan'
 import type { BookTag } from '../types/BookTag'
 import type { BookComment } from '../types/BookComment'
+import type { Settings } from './settings'
 
 export function useBooks() {
   return useQuery({
@@ -395,6 +397,77 @@ export function useApproveProfile() {
       const { error } = await supabase
         .from('profiles')
         .update({ approved: true })
+        .eq('id', userId)
+      if (error) throw error
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['profiles'] })
+    },
+  })
+}
+
+// ── Settings ─────────────────────────────────────────────────────────────────
+
+export function useSettings() {
+  return useQuery({
+    queryKey: ['settings'],
+    queryFn: getSettings,
+    staleTime: 1000 * 60 * 5, // 5 min — settings don't change often
+  })
+}
+
+export function useSetSetting() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (vars: { key: keyof Settings; value: string }) =>
+      setSetting(vars.key, vars.value),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['settings'] })
+    },
+  })
+}
+
+// ── Admin: profile management ─────────────────────────────────────────────────
+
+export function useSetAdminRole() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (vars: { userId: string; isAdmin: boolean }) => {
+      const { error } = await supabase
+        .from('profiles')
+        .update({ is_admin: vars.isAdmin })
+        .eq('id', vars.userId)
+      if (error) throw error
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['profiles'] })
+    },
+  })
+}
+
+export function useDeactivateProfile() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (userId: string) => {
+      const { error } = await supabase
+        .from('profiles')
+        .update({ deleted: true, approved: false })
+        .eq('id', userId)
+      if (error) throw error
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['profiles'] })
+    },
+  })
+}
+
+export function useReactivateProfile() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (userId: string) => {
+      const { error } = await supabase
+        .from('profiles')
+        .update({ deleted: false, approved: true })
         .eq('id', userId)
       if (error) throw error
     },

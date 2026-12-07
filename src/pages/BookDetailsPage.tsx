@@ -22,7 +22,9 @@ import {
   useAddComment,
   useUpdateComment,
   useDeleteComment,
+  useSettings,
 } from '../services/queries'
+import { SETTING_DEFAULTS } from '../services/settings'
 import { TagInput } from '../components/TagInput'
 
 export function BookDetailsPage() {
@@ -54,6 +56,9 @@ export function BookDetailsPage() {
   const addComment = useAddComment()
   const updateComment = useUpdateComment()
   const deleteComment = useDeleteComment()
+  const { data: settings } = useSettings()
+  const whatsappGroupUrl = settings?.whatsapp_group_url ?? SETTING_DEFAULTS.whatsapp_group_url
+  const whatsappTemplate = settings?.whatsapp_message_template ?? SETTING_DEFAULTS.whatsapp_message_template
 
   const [selectedUser, setSelectedUser] = useState('')
   const [selectedTransferUser, setSelectedTransferUser] = useState('')
@@ -357,8 +362,8 @@ export function BookDetailsPage() {
               </button>
             )}
 
-            {/* WHATSAPP BORROW REQUEST */}
-            {isApproved && !isOwner && status === 'available' && (
+            {/* WHATSAPP BORROW REQUEST — hidden if no group URL is configured */}
+            {isApproved && !isOwner && status === 'available' && whatsappGroupUrl && (
               <div className="mt-3">
                 {!whatsappOpen ? (
                   <button
@@ -374,11 +379,10 @@ export function BookDetailsPage() {
                       ref={msgRef}
                       className="mb-3 select-all rounded bg-white p-2 text-sm text-gray-800 border border-green-200"
                     >
-                      {t('bookDetails.whatsappMessage', {
-                        title: book.title,
-                        owner: ownerName,
-                        url: `${window.location.origin}/book/${book.id}`,
-                      })}
+                      {whatsappTemplate
+                        .replace('{{title}}', book.title)
+                        .replace('{{owner}}', ownerName)
+                        .replace('{{url}}', `${window.location.origin}/book/${book.id}`)}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -394,7 +398,7 @@ export function BookDetailsPage() {
                         {copied ? t('bookDetails.whatsappCopied') : t('bookDetails.whatsappCopy')}
                       </button>
                       <a
-                        href="https://chat.whatsapp.com/GfygMmxwpuNJrdKfakjGd9"
+                        href={whatsappGroupUrl || '#'}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="rounded-md bg-green-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-green-700"

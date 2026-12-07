@@ -15,7 +15,8 @@
     "about": "Acerca de",
     "login": "Iniciar sesión",
     "logout": "Cerrar sesión",
-    "openMenu": "Abrir menú"
+    "openMenu": "Abrir menú",
+    "admin": "Administración"
   },
   "bookStatus": {
     "available": "Disponible",
@@ -338,6 +339,38 @@
     "en": "Inglés",
     "pt": "Portugués",
     "others": "Otros"
+  },
+  "admin": {
+    "heading": "⚙️ Administración",
+    "notAdmin": "No tenés permisos para ver esta página.",
+    "siteSection": "Configuración del sitio",
+    "libraryNameLabel": "Nombre de la biblioteca",
+    "libraryNameHint": "Aparece en el encabezado y el título del navegador.",
+    "requireApprovalLabel": "Requerir aprobación de nuevos miembros",
+    "requireApprovalHint": "Escribí \"true\" para activarlo o \"false\" para desactivarlo. Con \"true\", los nuevos registros quedan pendientes hasta que un administrador los apruebe.",
+    "whatsappSection": "WhatsApp",
+    "whatsappUrlLabel": "Enlace al grupo de WhatsApp",
+    "whatsappUrlHint": "El enlace de invitación al grupo (chat.whatsapp.com/…). Aparece en el botón de pedir prestado en cada libro.",
+    "whatsappTemplateLabel": "Plantilla del mensaje",
+    "whatsappTemplateHint": "El texto que se pre-rellena para que el usuario copie y pegue en el grupo.",
+    "whatsappPlaceholders": "Variables disponibles:",
+    "phTitle": "título del libro",
+    "phOwner": "nombre del dueño",
+    "phUrl": "enlace directo al libro",
+    "membersSection": "Miembros",
+    "pendingTitle": "Pendientes de aprobación",
+    "noPending": "No hay solicitudes pendientes.",
+    "activeTitle": "Miembros activos",
+    "noActive": "No hay otros miembros activos.",
+    "deactivatedTitle": "Desactivados",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "makeAdmin": "Hacer admin",
+    "removeAdmin": "Quitar admin",
+    "deactivate": "Desactivar",
+    "reactivate": "Reactivar",
+    "deactivateConfirm": "¿Desactivar la cuenta de {{name}}? Podrás reactivarla después.",
+    "adminBadge": "admin"
   },
   "errorBoundary": {
     "heading": "Algo salió mal",
