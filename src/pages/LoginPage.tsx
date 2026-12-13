@@ -4,6 +4,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { signIn, signUp, requestPasswordReset } from '../services/auth'
+import { useSettings } from '../services/queries'
 
 type FormValues = {
   name?: string
@@ -17,6 +18,7 @@ export function LoginPage() {
   const location = useLocation()
   const from = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname || '/'
 
+  const { data: settings } = useSettings()
   const [mode, setMode] = useState<'login' | 'register' | 'forgot'>('login')
   const [info, setInfo] = useState('')
   const [resetEmail, setResetEmail] = useState('')
@@ -114,6 +116,12 @@ export function LoginPage() {
           </form>
         ) : (
           <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+            {mode === 'register' && (
+              <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                {settings?.signup_notice || t('login.signupNotice')}
+              </p>
+            )}
+
             {mode === 'register' && (
               <label className="block">
                 <span className="mb-1 block text-sm font-medium text-gray-700">{t('login.name')}</span>

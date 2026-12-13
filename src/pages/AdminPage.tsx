@@ -181,6 +181,36 @@ export function AdminPage() {
           )}
         </section>
 
+        {/* ── SECTION: Messages for new members ─────────────────────── */}
+        <section className="mb-10">
+          <h2 className="mb-2 text-lg font-semibold text-gray-900 border-b border-gray-200 pb-2">
+            {t('admin.messagesSection')}
+          </h2>
+          <p className="mb-4 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+            {t('admin.messagesPublicWarning')}
+          </p>
+          {settingsLoading ? (
+            <p className="text-sm text-gray-500">{t('common.loading')}</p>
+          ) : (
+            <div className="flex flex-col gap-5">
+              <SettingField
+                label={t('admin.signupNoticeLabel')}
+                hint={t('admin.signupNoticeHint')}
+                settingKey="signup_notice"
+                value={s.signup_notice}
+                multiline
+              />
+              <SettingField
+                label={t('admin.pendingMessageLabel')}
+                hint={t('admin.pendingMessageHint')}
+                settingKey="pending_message"
+                value={s.pending_message}
+                multiline
+              />
+            </div>
+          )}
+        </section>
+
         {/* ── SECTION: Members ──────────────────────────────────────── */}
         <section className="mb-10">
           <h2 className="mb-4 text-lg font-semibold text-gray-900 border-b border-gray-200 pb-2">

@@ -126,6 +126,41 @@ Then start the dev server:
 npm run dev
 ```
 
+## Admin settings (one-time setup)
+
+Site-wide settings (WhatsApp group link and message template, library name, and the
+messages shown to people who sign up) are edited from the in-app **Administración** page
+rather than in code. Run this once in the Supabase SQL Editor to create the table:
+
+```sql
+create table if not exists settings (
+  key text primary key,
+  value text not null
+);
+alter table settings enable row level security;
+
+-- Only these keys are readable by anyone (the sign-up page needs them before login).
+create policy "public_read_public_settings" on settings
+  for select using (key in ('library_name', 'signup_notice', 'pending_message'));
+
+-- Everything else (e.g. the WhatsApp group link) is readable by approved members only.
+create policy "members_read_settings" on settings
+  for select using (
+    exists (select 1 from profiles where id = auth.uid() and approved = true)
+  );
+
+-- Only admins can write.
+create policy "admins_manage_settings" on settings
+  using (exists (select 1 from profiles where id = auth.uid() and is_admin = true))
+  with check (exists (select 1 from profiles where id = auth.uid() and is_admin = true));
+```
+
+If you're upgrading from an earlier version that used a broader read policy, drop it first:
+`drop policy if exists "all_read_settings" on settings;`
+
+Don't put private links in the three public keys — anyone can read them without an account.
+Keep your instance's URL and invite links out of the repo and the GitHub "Website" field.
+
 ## Scripts
 
 | Command | What it does |

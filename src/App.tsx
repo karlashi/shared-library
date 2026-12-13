@@ -3,7 +3,7 @@ import { useMemo, useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import Fuse from 'fuse.js'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
-import { useBooks, useProfiles } from './services/queries'
+import { useBooks, useProfiles, useSettings } from './services/queries'
 import { BookCard } from './components/BookCard'
 import { BookRow } from './components/BookRow'
 import { RequireAuth } from './components/RequireAuth'
@@ -62,6 +62,7 @@ function Home() {
   const { user, profile } = useAuth()
   const { data: books = [] } = useBooks()
   const { data: profiles = [] } = useProfiles()
+  const { data: settings } = useSettings()
   const isApproved = !!profile?.approved
 
   const saved = loadFilters()
@@ -158,7 +159,7 @@ function Home() {
 
         {profile && !isApproved && (
           <div className="mb-6 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-            {t('home.pendingApproval')}
+            {settings?.pending_message || t('home.pendingApproval')}
           </div>
         )}
 

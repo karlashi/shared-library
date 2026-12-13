@@ -9,6 +9,15 @@ export function ChangelogPage() {
 
         <div className="space-y-8 text-gray-700">
           <div>
+            <h2 className="mb-2 font-semibold text-gray-900">13 de diciembre de 2026</h2>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>⚙️ Nueva página de Administración (solo para administradores): ahora se pueden aprobar o rechazar miembros, dar o quitar permisos de admin, desactivar cuentas y configurar el enlace del grupo de WhatsApp y el mensaje de pedir prestado, todo desde la app.</li>
+              <li>👋 Al crear una cuenta ahora se avisa de que un administrador la revisará antes de poder pedir prestado o añadir libros. Este aviso y el mensaje que ven las cuentas pendientes se pueden editar desde Administración.</li>
+              <li>🔒 El enlace al grupo de WhatsApp solo se muestra a miembros aprobados.</li>
+            </ul>
+          </div>
+
+          <div>
             <h2 className="mb-2 font-semibold text-gray-900">6 de diciembre de 2026</h2>
             <ul className="list-disc space-y-1 pl-5">
               <li>🔍 Filtros colapsables: los filtros de búsqueda ahora se esconden detrás de un botón "Filtros" junto a la barra de búsqueda. La búsqueda siempre está visible; los filtros solo aparecen cuando los pedís. Si hay filtros activos, el botón muestra un número con cuántos hay aplicados.</li>

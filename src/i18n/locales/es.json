@@ -52,6 +52,7 @@
   "resetEmailSent": "Revisa tu correo para restablecer tu contraseña.",
   "resetError": "No se pudo enviar el correo. Inténtalo de nuevo.",
     "registerError": "Error al crear la cuenta",
+    "signupNotice": "Las cuentas nuevas son revisadas por un administrador antes de poder pedir prestado o añadir libros. Mientras tanto puedes explorar la biblioteca.",
     "accountCreatedInfo": "Cuenta creada. Revisa tu correo para confirmarla antes de iniciar sesión."
   },
    "resetPassword": {
@@ -370,7 +371,13 @@
     "deactivate": "Desactivar",
     "reactivate": "Reactivar",
     "deactivateConfirm": "¿Desactivar la cuenta de {{name}}? Podrás reactivarla después.",
-    "adminBadge": "admin"
+    "adminBadge": "admin",
+    "messagesSection": "Mensajes para nuevos miembros",
+    "messagesPublicWarning": "Estos dos textos los puede leer cualquiera que visite la página, incluso sin cuenta. No pongas aquí enlaces privados (por ejemplo, el del grupo de WhatsApp).",
+    "signupNoticeLabel": "Aviso en el formulario de registro",
+    "signupNoticeHint": "Se muestra al crear una cuenta. Déjalo vacío para usar el texto por defecto.",
+    "pendingMessageLabel": "Mensaje para cuentas pendientes de aprobación",
+    "pendingMessageHint": "Se muestra en la página de inicio hasta que se apruebe la cuenta. Déjalo vacío para usar el texto por defecto."
   },
   "errorBoundary": {
     "heading": "Algo salió mal",

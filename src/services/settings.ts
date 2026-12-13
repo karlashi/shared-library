@@ -5,6 +5,8 @@ export type Settings = {
   whatsapp_group_url: string
   whatsapp_message_template: string
   require_approval: string // 'true' | 'false'
+  signup_notice: string // shown on the sign-up form (publicly readable)
+  pending_message: string // shown to unapproved members (publicly readable)
 }
 
 export const SETTING_DEFAULTS: Settings = {
@@ -13,6 +15,8 @@ export const SETTING_DEFAULTS: Settings = {
   whatsapp_message_template:
     'Hola! Me gustaría pedir prestado «{{title}}» (de {{owner}}). 📚\n{{url}}',
   require_approval: 'true',
+  signup_notice: '',
+  pending_message: '',
 }
 
 export async function getSettings(): Promise<Settings> {
