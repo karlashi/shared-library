@@ -68,7 +68,7 @@
     "nameLabel": "Nombre",
     "nameRequired": "El nombre es obligatorio",
     "locationLabel": "Ubicación",
-    "locationPlaceholder": "Ej: Neuhofen, Linz…",
+    "locationPlaceholder": "Ej: Madrid, Lavapiés…",
     "savedOk": "Guardado",
     "saving": "Guardando...",
     "saveChanges": "Guardar cambios",

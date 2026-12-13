@@ -67,7 +67,7 @@ and self-host their own instance.
   category (small-kids/infantil count included), top tags, language, and the most
   borrowed books
 - **Search & filter** — search by title, author, tag or description; filter by availability status, gift/sale marking, category, language (including an "Otros" option for anything outside Spanish/German/English/Portuguese), owner location, or owner; sort by most recently added or alphabetically; toggle "Ocultar mis libros" (on by default, so the home grid focuses on what you could borrow from others). Filters live behind a collapsible "Filtros" panel with a badge count for active filters and a one-click "Limpiar todo" button; language and location use pill-style toggle buttons
-- **Member locations** — each profile can set a location (city or area), shown in parentheses next to the owner's name throughout the app ("Carla Shinzato (Neuhofen)") and filterable on the home screen
+- **Member locations** — each profile can set a location (city or area), shown in parentheses next to the owner's name throughout the app ("Ana García (Madrid)") and filterable on the home screen
 - **Admin roles** — designated admins can edit, archive, delete, or force-return any
   book/loan in the library (for cleaning up after an inactive member), granted manually
   via the database — there's no self-service way to become an admin

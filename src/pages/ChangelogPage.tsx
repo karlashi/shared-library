@@ -23,7 +23,7 @@ export function ChangelogPage() {
               <li>🔍 Filtros colapsables: los filtros de búsqueda ahora se esconden detrás de un botón "Filtros" junto a la barra de búsqueda. La búsqueda siempre está visible; los filtros solo aparecen cuando los pedís. Si hay filtros activos, el botón muestra un número con cuántos hay aplicados.</li>
               <li>💊 Idioma y Ubicación ahora usan botones tipo pastilla en vez de casillas, más fáciles de tocar en el móvil y más claros visualmente.</li>
               <li>🧹 "Limpiar todo" aparece al pie del panel de filtros cuando hay alguno activo, para volver al estado inicial con un clic.</li>
-              <li>📍 Ubicación en los perfiles: cada miembro puede agregar su ubicación (ciudad o zona) en su perfil. Se muestra entre paréntesis junto al nombre del dueño en cada libro — por ejemplo, "Carla Shinzato (Neuhofen)" — y se puede filtrar la biblioteca por ubicación.</li>
+              <li>📍 Ubicación en los perfiles: cada miembro puede agregar su ubicación (ciudad o zona) en su perfil. Se muestra entre paréntesis junto al nombre del dueño en cada libro — por ejemplo, "Ana García (Madrid)" — y se puede filtrar la biblioteca por ubicación.</li>
               <li>💬 Botón de WhatsApp en la página de cada libro disponible: despliega el mensaje ya redactado con el título y el enlace directo al libro, listo para copiar y pegar en el grupo.</li>
             </ul>
           </div>
