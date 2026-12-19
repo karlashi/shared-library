@@ -85,18 +85,20 @@ function Home() {
 
   const activeBooks = books.filter((book) => !book.archived)
 
+  // Search = exact (accent- and case-insensitive) substring match across title, author,
+  // tags and description, plus light typo tolerance on title/author/tags only. Fuzzy
+  // matching the long description field is what made short words like "beso" match
+  // almost everything, so descriptions are exact-match only.
   const fuse = useMemo(
     () =>
       new Fuse(activeBooks, {
         keys: [
-          { name: 'title', weight: 0.4 },
+          { name: 'title', weight: 0.5 },
           { name: 'author', weight: 0.3 },
           { name: 'tags', weight: 0.2 },
-          { name: 'description', weight: 0.1 },
         ],
-        threshold: 0.4,
+        threshold: 0.2,
         ignoreLocation: true,
-        minMatchCharLength: 2,
       }),
     [activeBooks]
   )
@@ -104,8 +106,22 @@ function Home() {
   const matchedIds = useMemo(() => {
     const term = search.trim()
     if (!term) return null
-    return new Set(fuse.search(term).map((result) => result.item.id))
-  }, [fuse, search])
+    const norm = (v: string) =>
+      v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    const needle = norm(term)
+    const ids = new Set<string>()
+    for (const book of activeBooks) {
+      const haystack = norm(
+        [book.title, book.author, book.description, ...(book.tags ?? [])].filter(Boolean).join(' \n ')
+      )
+      if (haystack.includes(needle)) ids.add(book.id)
+    }
+    // Typo tolerance only for longer words (a short word like "beso" is one typo away from many others)
+    if (needle.length >= 5) {
+      for (const result of fuse.search(term)) ids.add(result.item.id)
+    }
+    return ids
+  }, [fuse, search, activeBooks])
 
   const filteredBooks = activeBooks
     .filter((book) => {

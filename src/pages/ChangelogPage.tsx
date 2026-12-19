@@ -9,6 +9,13 @@ export function ChangelogPage() {
 
         <div className="space-y-8 text-gray-700">
           <div>
+            <h2 className="mb-2 font-semibold text-gray-900">19 de diciembre de 2026</h2>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>🔎 Búsqueda más precisa: ahora busca coincidencias exactas (sin importar mayúsculas ni tildes) en título, autor, etiquetas y descripción. Ya no aparecen libros que no tienen nada que ver con lo que escribiste; solo se toleran errores de escritura en palabras de 5 letras o más, y únicamente en título, autor y etiquetas.</li>
+            </ul>
+          </div>
+
+          <div>
             <h2 className="mb-2 font-semibold text-gray-900">13 de diciembre de 2026</h2>
             <ul className="list-disc space-y-1 pl-5">
               <li>⚙️ Nueva página de Administración (solo para administradores): ahora se pueden aprobar o rechazar miembros, dar o quitar permisos de admin, desactivar cuentas y configurar el enlace del grupo de WhatsApp y el mensaje de pedir prestado, todo desde la app.</li>
